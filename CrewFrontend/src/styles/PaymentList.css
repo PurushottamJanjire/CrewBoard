@@ -1,0 +1,26 @@
+.payment-list {
+  padding: 10px;
+}
+
+.payment-list h3 {
+  font-weight: 600;
+  color: #2b2b2b;
+}
+
+.payment-list table {
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.payment-list table th {
+  background-color: #dee2e6;
+}
+
+.payment-list .btn {
+  transition: 0.3s ease;
+}
+
+.payment-list .btn:hover {
+  background-color: #0dcaf0;
+  color: white;
+}

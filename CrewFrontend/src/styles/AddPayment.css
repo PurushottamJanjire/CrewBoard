@@ -1,0 +1,22 @@
+.add-payment {
+  padding: 10px;
+}
+
+.add-payment h3 {
+  margin-bottom: 20px;
+  color: #198754;
+  font-weight: 600;
+}
+
+.add-payment .form-label {
+  font-weight: 500;
+}
+
+.add-payment .btn-success {
+  padding: 10px 20px;
+  transition: all 0.3s ease-in-out;
+}
+
+.add-payment .btn-success:hover {
+  background-color: #157347;
+}

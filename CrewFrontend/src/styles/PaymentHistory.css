@@ -1,0 +1,19 @@
+.payment-history-page {
+  padding: 20px;
+}
+
+.table-card {
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.table thead {
+  background: linear-gradient(90deg, #4facfe, #00f2fe);
+  color: white;
+}
+
+.table-hover tbody tr:hover {
+  background: rgba(0, 242, 254, 0.08);
+}

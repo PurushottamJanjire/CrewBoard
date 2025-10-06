@@ -1,0 +1,24 @@
+.navbar {
+  background: #fff;
+  padding: 0.7rem 2rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.navbar-brand {
+  font-size: 1.5rem;
+  color: #333 !important;
+}
+
+.btn-logout {
+  background: #ff4b5c;
+  color: #fff;
+  border-radius: 25px;
+  padding: 5px 15px;
+  font-weight: 500;
+  transition: all 0.3s;
+}
+
+.btn-logout:hover {
+  background: #ff1c3b;
+  transform: translateY(-2px) scale(1.05);
+}

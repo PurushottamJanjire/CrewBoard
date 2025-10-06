@@ -1,0 +1,24 @@
+.emp-home-page {
+  padding: 20px;
+}
+
+.emp-home-page h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #34495e;
+}
+
+.emp-overview {
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  max-width: 700px;
+  margin: 0 auto;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.15);
+}
+
+.emp-overview p {
+  font-size: 1rem;
+  margin-bottom: 12px;
+  color: #2c3e50;
+}

@@ -1,0 +1,29 @@
+.leave-requests {
+  padding: 10px;
+}
+
+.leave-requests h3 {
+  color: #dc3545;
+  font-weight: 600;
+}
+
+.leave-requests table {
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.leave-requests td {
+  vertical-align: middle;
+}
+
+.leave-requests .btn {
+  transition: 0.3s;
+}
+
+.leave-requests .btn-success:hover {
+  background-color: #198754;
+}
+
+.leave-requests .btn-danger:hover {
+  background-color: #bb2d3b;
+}
