@@ -36,6 +36,11 @@ public class LeaveController {
         return leaveService.addLeave(leave);
     }
 
+    @GetMapping("/employee/all-leaves")
+    public ResponseEntity<?> getAllEmpLeaves(){
+        return leaveService.getEmpLeaves();
+    }
+
     @PutMapping("/user/leave-status")
     public ResponseEntity<?> acceptLeave(@RequestParam int leaveId,@RequestParam String status){
         return leaveService.updateLeave(leaveId,status);

@@ -24,6 +24,11 @@ public class EmployeeController {
         return employeeService.getAllEmployees();
     }
 
+    @GetMapping("/emp")
+    public ResponseEntity<?> getEmployee() {
+        return employeeService.getEmployee();
+    }
+
     @GetMapping("/employee/{id}")
     public ResponseEntity<?> getEmployee(@PathVariable int id) {
         return employeeService.getEmployeeById(id);

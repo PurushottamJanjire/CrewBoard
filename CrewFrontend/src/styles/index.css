@@ -1,19 +1,15 @@
 /* Global reset */
 body, html {
+  height: 100%;
   margin: 0;
   padding: 0;
-  height: 100%;
+
   font-family: "Poppins", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-  background: linear-gradient(135deg, #eef2f3, #dfe9f3);
+ background: linear-gradient(135deg, #eef2f3, #0f2d4c);
   color: #2c3e50;
 }
 
-/* Root layout */
-#root {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
+
 
 /* Smooth scroll */
 html {

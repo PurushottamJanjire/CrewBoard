@@ -18,6 +18,8 @@ public class Leave {
    @Id
    @GeneratedValue(strategy = GenerationType.IDENTITY)
     int leave_id;
+   @Column(name="type")
+   String type;
    @Column(name="start_date")
     Date startDate;
    @Column(name="end_Date")

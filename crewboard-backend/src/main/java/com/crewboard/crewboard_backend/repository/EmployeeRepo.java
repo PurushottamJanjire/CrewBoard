@@ -6,6 +6,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 
 public interface EmployeeRepo extends JpaRepository<Employee, Integer> {
-    Employee findByName(String username);
+  public  Employee findByName(String username);
 
 }

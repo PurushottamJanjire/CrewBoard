@@ -3,15 +3,19 @@ import axios from "axios";
 import "../styles/AddPayment.css";
 
 function AddPayment() {
-  const [form, setForm] = useState({ employeeId: "", netSal: "", payMethod: "" });
+  const [form, setForm] = useState({ employee: "", netSal: "", payMethod: "" });
 
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
+     const payload = {
+      ...form,
+      employee: { id: form.employee }
+    };
       const token = localStorage.getItem("token");
-      await axios.post("http://localhost:8081/api/payments", form, {
+      await axios.post("http://localhost:8081/user/create", payload, {
         headers: { Authorization: `Bearer ${token}` },
       });
       alert("Payment added successfully!");
@@ -26,7 +30,7 @@ function AddPayment() {
       <form className="row g-3" onSubmit={handleSubmit}>
         <div className="col-md-6">
           <label className="form-label">Employee ID</label>
-          <input type="number" name="employeeId" className="form-control" onChange={handleChange} required />
+          <input type="number" name="employee" className="form-control" onChange={handleChange} required />
         </div>
         <div className="col-md-6">
           <label className="form-label">Salary</label>

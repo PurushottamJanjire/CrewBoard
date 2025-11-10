@@ -60,6 +60,18 @@ public class EmployeeService {
       return new ResponseEntity<>(employee,HttpStatus.OK);
     }
 
+    public ResponseEntity<?> getEmployee() {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String username =authentication.getName();
+        Employee user=employeeRepo.findByName(username);
+
+        if(user.getName()!=null){
+            return new ResponseEntity<>(user,HttpStatus.OK);
+        }
+        return new ResponseEntity<>("No Employees Exists!",HttpStatus.NOT_FOUND);
+    }
+
+
     public ResponseEntity<?> getEmployeeById(int id) {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String username =authentication.getName();

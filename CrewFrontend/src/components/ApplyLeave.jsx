@@ -4,7 +4,7 @@ import axios from "axios";
 import "../styles/ApplyLeave.css";
 
 function ApplyLeave() {
-  const [form, setForm] = useState({ type: "", start_date: "", end_date: "", reason: "" });
+  const [form, setForm] = useState({ type: "", startDate: "", endDate: "", reason: "" });
   const [msg, setMsg] = useState("");
 
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
@@ -13,11 +13,11 @@ function ApplyLeave() {
     e.preventDefault();
     try {
       const token = localStorage.getItem("token");
-      await axios.post("http://localhost:8081/api/leaves", form, {
+      await axios.post("http://localhost:8081/api/leave/employee/request", form, {
         headers: { Authorization: `Bearer ${token}` },
       });
       setMsg("Leave applied successfully!");
-      setForm({ type: "", start_date: "", end_date: "", reason: "" });
+      setForm({ type: "", startDate: "", endDate: "", reason: "" });
     } catch {
       setMsg("Error applying leave.");
     }
@@ -35,11 +35,11 @@ function ApplyLeave() {
         <div className="row g-3 mb-3">
           <div className="col-md-6">
             <label>Start Date</label>
-            <input type="date" name="start_date" className="form-control" value={form.start_date} onChange={handleChange} required />
+            <input type="date" name="startDate" className="form-control" value={form.startDate} onChange={handleChange} required />
           </div>
           <div className="col-md-6">
             <label>End Date</label>
-            <input type="date" name="end_date" className="form-control" value={form.end_date} onChange={handleChange} required />
+            <input type="date" name="endDate" className="form-control" value={form.endDate} onChange={handleChange} required />
           </div>
         </div>
         <div className="form-group mb-3">

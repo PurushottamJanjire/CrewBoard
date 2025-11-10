@@ -31,6 +31,7 @@ function EmployeeList() {
         <table className="table table-striped table-hover">
           <thead className="table-dark">
             <tr>
+              <td>Id</td>
               <th>Name</th>
               <th>Email</th>
               <th>Department</th>
@@ -43,6 +44,7 @@ function EmployeeList() {
           <tbody>
             {employees.map((emp) => (
               <tr key={emp.id}>
+                <td>{emp.id}</td>
                 <td>{emp.name}</td>
                 <td>{emp.email}</td>
                 <td>{emp.department}</td>

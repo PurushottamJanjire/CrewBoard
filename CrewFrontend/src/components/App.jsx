@@ -31,8 +31,8 @@ function App() {
     <Route path="/emp-dashboard" element={<EmpDashboard />}>
       <Route index element={<EmpHome />} />
       <Route path="profile" element={<EmpProfile />} />
-      <Route path="payments" element={<PaymentHistory />} />
-      <Route path="leaves" element={<LeaveRecords />} />
+      <Route path="salary" element={<PaymentHistory />} />
+      <Route path="leaves-record" element={<LeaveRecords />} />
       <Route path="apply-leave" element={<ApplyLeave />} />
     </Route>
 

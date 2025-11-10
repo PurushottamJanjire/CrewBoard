@@ -40,15 +40,17 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .cors(cors -> cors.configurationSource(request -> {
                     CorsConfiguration configuration = new CorsConfiguration();
-                    configuration.setAllowedOriginPatterns(List.of("http://localhost:5173")); // or use "*"
+                    configuration.setAllowedOrigins(List.of("http://localhost:5173"));
                     configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
                     configuration.setAllowedHeaders(List.of("*"));
                     configuration.setAllowCredentials(true);
                     return configuration;
                 }))
+
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/user/**").permitAll()
                         .requestMatchers("/api/user/**").hasRole("USER")
+                        .requestMatchers("/api/emp/**").hasRole("EMPLOYEE")
                         .requestMatchers("/api/employee/update/**").hasAnyRole("USER","EMPLOYEE")
                         .requestMatchers("/api/employee/**").hasRole("USER")
                         .requestMatchers("/api/leave/employee/**").hasRole("EMPLOYEE")

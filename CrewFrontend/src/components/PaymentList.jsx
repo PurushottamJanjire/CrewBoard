@@ -8,10 +8,11 @@ function PaymentList() {
   const fetchPayments = async () => {
     try {
       const token = localStorage.getItem("token");
-      const response = await axios.get("http://localhost:8081/api/payments", {
+      const response = await axios.get("http://localhost:8081/api/user/all-pays", {
         headers: { Authorization: `Bearer ${token}` },
       });
       setPayments(response.data);
+        console.log(payments);
     } catch (err) {
       console.error(err.message);
     }
@@ -35,10 +36,11 @@ function PaymentList() {
             </tr>
           </thead>
           <tbody>
+          
             {payments.map((pay) => (
               <tr key={pay.payId}>
                 <td>{pay.payId}</td>
-                <td>{pay.employeeName}</td>
+                <td>{pay.employee.name}</td>
                 <td>{pay.netSal}</td>
                 <td>{pay.payMethod}</td>
                 <td>{pay.payDate}</td>
