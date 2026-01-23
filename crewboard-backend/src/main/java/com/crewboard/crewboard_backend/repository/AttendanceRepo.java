@@ -11,4 +11,7 @@ public interface AttendanceRepo extends JpaRepository<Attendance, Integer> {
     public Attendance findByEmployeeIdAndDate(Integer id,LocalDate date);
 
     public List<Attendance> findByDateAndEmployee_UserId(LocalDate date, Integer userId);
+    List<Attendance> findByEmployeeIdAndDateBetween(int employeeId, LocalDate startDate, LocalDate endDate);
+
+    void deleteAllByEmployeeId(int id);
 }

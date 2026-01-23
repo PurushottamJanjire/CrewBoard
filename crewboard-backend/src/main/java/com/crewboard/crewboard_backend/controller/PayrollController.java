@@ -32,7 +32,7 @@ public ResponseEntity<?> getPayroll(){
     return payrollService.getPays(name);
 
 }
-    @PostMapping("/user/create")
+    @PostMapping("/user/create-pay")
    public ResponseEntity<?> createPayroll(@RequestBody Payroll payroll){
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String name = authentication.getName();

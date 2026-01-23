@@ -1,50 +1,33 @@
-/* Global reset */
-body, html {
-  height: 100%;
-  margin: 0;
-  padding: 0;
-
-  font-family: "Poppins", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
- background: linear-gradient(135deg, #eef2f3, #0f2d4c);
-  color: #2c3e50;
+body {
+    color: #e2e8f0 !important;
+    background-color: #0f172a; 
 }
 
-
-
-/* Smooth scroll */
-html {
-  scroll-behavior: smooth;
+.card-title, 
+.card-body, 
+h1, h2, h3, h4, h5, h6,
+p, label, span:not(.badge) {
+    color: #ffffff; 
 }
 
-/* Links */
+.text-muted, .text-light-50 {
+    color: rgba(255, 255, 255, 0.6) !important;
+}
+
+.table {
+    color: #ffffff !important;
+}
+
+label {
+    color: rgba(255, 255, 255, 0.8) !important;
+    font-weight: 500;
+}
+
 a {
-  text-decoration: none;
-  color: inherit;
+    color: #3b82f6;
+    text-decoration: none;
 }
 
-/* Global buttons */
-button, .btn {
-  transition: all 0.3s ease-in-out;
-  border-radius: 30px !important;
-  font-weight: 500;
-}
-
-button:hover, .btn:hover {
-  transform: translateY(-2px) scale(1.03);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-}
-
-/* Add a nice scrollbar for webkit browsers */
-::-webkit-scrollbar {
-  width: 8px;
-}
-::-webkit-scrollbar-track {
-  background: #f1f1f1;
-}
-::-webkit-scrollbar-thumb {
-  background: #888;
-  border-radius: 10px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #555;
+a:hover {
+    color: #60a5fa;
 }

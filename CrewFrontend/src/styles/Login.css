@@ -1,0 +1,120 @@
+
+.login-wrapper {
+  min-height: 100vh;
+  background-image: url("../login1.jpg"); 
+  background-size: cover;
+  background-position: top;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start; 
+  padding-left: 8%;
+  font-family: "Segoe UI", sans-serif;
+}
+
+.login-glass-card {
+  width: 100%;
+  max-width: 380px;
+  padding: 32px;
+  min-height: 420px;
+  border-radius: 20px;
+
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+
+  color: #fff;
+}
+
+
+.login-title {
+  text-align: center;
+  font-size: 30px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #0d0283;
+}
+
+.login-subtitle {
+  text-align: center;
+  font-size: 14px;
+  margin-bottom: 22px;
+  opacity: 0.85;
+}
+
+.form-group {
+  margin-bottom: 30px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  font-size: 14px;
+
+  background: rgba(255, 255, 255, 0.85);
+}
+
+
+.login-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.btn-class {
+  flex: 1;
+
+  padding: 10px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-class.primary-class {
+  background: #2563eb;
+  color: white;
+  border: none;
+}
+
+.btn-class.primary-class:hover {
+  background: #1e40af;
+}
+
+.btn-class.outline-class {
+  background: transparent;
+  border: 2px solid #fff;
+  color: #fff;
+}
+
+.btn-class.outline-class:hover {
+  background: #fff;
+  color: #1e3a8a;
+}
+
+
+.login-message {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 14px;
+  color: #ffdddd;
+}
+
+@media (max-width: 768px) {
+  .login-wrapper {
+    justify-content: center;
+    padding-right: 0;
+  }
+}

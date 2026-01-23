@@ -1,6 +1,6 @@
-// src/components/AttendanceSummary.jsx
 import { useEffect, useState } from "react";
 import axios from "axios";
+import "../styles/AttendanceSummary.css";
 
 function AttendanceSummary() {
   const [summary, setSummary] = useState(null);
@@ -20,16 +20,41 @@ function AttendanceSummary() {
   }, []);
 
   return (
-    <div className="card p-3 shadow-sm border-0 h-100">
-      <h5 className="card-title mb-3 text-primary">Attendance Summary (This Month)</h5>
+    <div className="attendance-summary-container">
+      <h6 className="summary-title">
+        <span className="title-accent"></span> Monthly Attendance
+      </h6>
+
       {!summary ? (
-        <p>Loading...</p>
+        <div className="summary-loader">
+          <span className="spinner-border spinner-border-sm"></span>
+        </div>
       ) : (
-        <>
-          <p><strong>Days Present:</strong> {summary.presentDays}</p>
-          <p><strong>Days Absent:</strong> {summary.absentDays}</p>
-          <p><strong>Late Entries:</strong> {summary.lateDays}</p>
-        </>
+        <div className="summary-stats-grid">
+          <div className="stat-card-mini present">
+            <div className="stat-info">
+              <span className="stat-label">Present</span>
+              <h3 className="stat-value">{summary.present}</h3>
+            </div>
+            <div className="stat-icon-bg">✅</div>
+          </div>
+
+          <div className="stat-card-mini absent">
+            <div className="stat-info">
+              <span className="stat-label">Absent</span>
+              <h3 className="stat-value">{summary.absent}</h3>
+            </div>
+            <div className="stat-icon-bg">❌</div>
+          </div>
+
+          <div className="stat-card-mini leave">
+            <div className="stat-info">
+              <span className="stat-label">On Leave</span>
+              <h3 className="stat-value">{summary.onLeave}</h3>
+            </div>
+            <div className="stat-icon-bg">📝</div>
+          </div>
+        </div>
       )}
     </div>
   );

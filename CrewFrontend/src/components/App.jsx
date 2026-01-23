@@ -17,6 +17,7 @@ import EmpProfile from "./EmpProfile";
 import PaymentHistory from "./PaymentHistory";
 import LeaveRecords from "./LeaveRecords";
 import ApplyLeave from "./ApplyLeave";
+import About from "./About";
 
 
 function App() {
@@ -24,6 +25,7 @@ function App() {
        <Router>
   <Routes>
     {/* Public Routes */}
+    <Route path="/" element={<About/>}/>
     <Route path="/signup" element={<Signup />} />
     <Route path="/login" element={<Login />} />
 

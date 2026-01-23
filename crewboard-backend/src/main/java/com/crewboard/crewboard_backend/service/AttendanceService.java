@@ -15,12 +15,15 @@ import java.time.LocalTime;
 import java.util.List;
 import java.util.Map;
 
+
+
 @Service
 public class AttendanceService {
     @Autowired
     private AttendanceRepo attendanceRepo;
     @Autowired
     private EmployeeRepo empRepo;
+
     public ResponseEntity<?> getAttendanceById(Integer id) {
     Attendance attendance = attendanceRepo.findByEmployeeIdAndDate(id,LocalDate.now());
     if(attendance!=null){
@@ -44,6 +47,7 @@ public ResponseEntity<?> addAttendance(Employee emp){
         if(attendance!=null){
             return new ResponseEntity<>(false,HttpStatus.OK);
         }
+
         attendance=new Attendance();
         attendance.setDate(LocalDate.now());
         attendance.setStatus("Present");
@@ -55,21 +59,23 @@ public ResponseEntity<?> addAttendance(Employee emp){
 
 
     public ResponseEntity<?> getAttendanceCnt(User user) {
+
         List<Attendance> attendance = attendanceRepo.findByDateAndEmployee_UserId(LocalDate.now(),user.getId());
         int present=0,absent=0,onLeave=0;
         if(attendance.isEmpty()){        return new ResponseEntity<>( Map.of("Present",present,"Absent",absent,"OnLeave",onLeave),HttpStatus.OK);
         }
         for(Attendance a:attendance) {
             if (a.getEmployee().getUser().getId()==user.getId()) {
-                if (a.getStatus().equals("Absent"))
-                    absent++;
+                if (a.getStatus().equals("OnLeave"))
+                    onLeave++;
                 else if (a.getStatus().equals("Present"))
                     present++;
                 else
-                    onLeave++;
+                    absent++;
             }
         }
-        return new ResponseEntity<>( Map.of("Present",present,"Absent",absent,"OnLeave",onLeave),HttpStatus.OK);
+
+        return new ResponseEntity<>( Map.of("Present",present,"Absent",(absent),"OnLeave",onLeave),HttpStatus.OK);
     }
 
     public ResponseEntity<?> checkoutAttendance(Employee emp) {
@@ -82,5 +88,29 @@ public ResponseEntity<?> addAttendance(Employee emp){
         else {
             return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
         }
+    }
+
+    public ResponseEntity<?> getAttendanceSummary(String name) {
+
+        Employee e=empRepo.findByName(name);
+        LocalDate start = LocalDate.now().withDayOfMonth(1);
+        LocalDate end = LocalDate.now().withDayOfMonth(LocalDate.now().lengthOfMonth());
+        List<Attendance> records = attendanceRepo.findByEmployeeIdAndDateBetween(e.getId(), start, end);
+        if(records.isEmpty()){
+            return new ResponseEntity<>("""
+                    {"present":0,"absent":0,"onLeave":0}""",HttpStatus.OK);
+        }else{
+            int present=0,absent=0,onLeave=0;
+            for(Attendance a:records){
+                if(a.getStatus().equals("Present"))
+                    present++;
+                else if(a.getStatus().equals("Absent"))
+                    absent++;
+                else
+                    onLeave++;
+            }
+            return new ResponseEntity<>(Map.of("present",present,"absent",absent,"onLeave",onLeave),HttpStatus.OK);
+        }
+
     }
 }

@@ -1,29 +1,121 @@
-.leave-requests {
-  padding: 10px;
+.fade-in {
+    animation: fadeIn 0.5s ease-in;
 }
 
-.leave-requests h3 {
-  color: #dc3545;
-  font-weight: 600;
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
-.leave-requests table {
-  border-radius: 10px;
-  overflow: hidden;
+.leave-glass-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 25px;
+    transition: all 0.3s ease;
+    height: 100%;
 }
 
-.leave-requests td {
-  vertical-align: middle;
+.leave-glass-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
 }
 
-.leave-requests .btn {
-  transition: 0.3s;
+
+.emp-avatar-circle {
+    width: 45px;
+    height: 45px;
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    color: white;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.2rem;
 }
 
-.leave-requests .btn-success:hover {
-  background-color: #198754;
+
+.status-pill-badge {
+    padding: 4px 12px;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
 }
 
-.leave-requests .btn-danger:hover {
-  background-color: #bb2d3b;
+.status-pill-badge.unchecked, .status-pill-badge.pending {
+    background: rgba(245, 158, 11, 0.2);
+    color: #fbbf24;
+}
+
+.status-pill-badge.approved {
+    background: rgba(16, 185, 129, 0.2);
+    color: #10b981;
+}
+
+.status-pill-badge.rejected {
+    background: rgba(239, 68, 68, 0.2);
+    color: #ef4444;
+}
+
+
+.glass-label-sub {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.4);
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.reason-text-box {
+    color: #e2e8f0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 12px;
+    border-radius: 10px;
+}
+
+
+.btn-glass-action {
+    border: none;
+    padding: 10px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+}
+
+.btn-glass-action.approve {
+    background: #10b981;
+    color: white;
+}
+
+.btn-glass-action.noactiona {
+    background: #42474a;
+    color: rgb(28, 253, 3);
+}
+.btn-glass-action.noactionr {
+    background: #42474a;
+    color: rgb(241, 5, 5);
+}
+
+.btn-glass-action.approve:hover {
+    background: #059669;
+    box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
+}
+
+.btn-glass-action.reject {
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+    border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+.btn-glass-action.reject:hover {
+    background: #ef4444;
+    color: white;
 }

@@ -17,6 +17,9 @@ public class UserService {
 
     public ResponseEntity<?> createUser(User user) {
         System.out.println("in repo before saving user");
+        if(userRepository.findByUsername(user.getUsername())!=null) {
+            return new ResponseEntity<>("User already exists", HttpStatus.CONFLICT);
+        }
         userRepository.save(user);
         System.out.println("Saved user");
          return new ResponseEntity<>("User created", HttpStatus.CREATED);

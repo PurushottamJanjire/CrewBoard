@@ -8,4 +8,7 @@ import java.util.List;
 
 public interface PayRollRepo extends JpaRepository<Payroll,Integer> {
     public List<Payroll> findByEmployee(Employee employee);
+
+    void deleteAllByEmployeeId(int id);
 }
+

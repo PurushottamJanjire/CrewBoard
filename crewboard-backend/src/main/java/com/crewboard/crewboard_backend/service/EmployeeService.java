@@ -2,8 +2,8 @@ package com.crewboard.crewboard_backend.service;
 
 import com.crewboard.crewboard_backend.entity.Employee;
 import com.crewboard.crewboard_backend.entity.User;
-import com.crewboard.crewboard_backend.repository.EmployeeRepo;
-import com.crewboard.crewboard_backend.repository.UserRepository;
+import com.crewboard.crewboard_backend.repository.*;
+import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -25,6 +25,12 @@ public class EmployeeService {
     private UserRepository userRepository;
     @Autowired
     private EmployeeRepo employeeRepo;
+    @Autowired
+    private AttendanceRepo attendanceRepo;
+    @Autowired
+    private PayRollRepo payRollRepo;
+    @Autowired
+    private LeaveRepo leaveRepo;
 
     public String addEmployee(Employee employee) {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
@@ -32,6 +38,9 @@ public class EmployeeService {
         User user=userRepository.findByUsername(username);
         employee.setUser(user);
         User u=new User();
+       if(userRepository.findByUsername(employee.getName())!=null) {
+           return "User already exists";
+       };
         u.setUsername(employee.getName());
         PasswordEncoder passwordEncoder=new BCryptPasswordEncoder();
         u.setPassword(passwordEncoder.encode(employee.getName()));
@@ -55,7 +64,7 @@ public class EmployeeService {
             }
       }
       if(employee.isEmpty()){
-          return new ResponseEntity<>("No Employees Exists!",HttpStatus.NOT_FOUND);
+          return new ResponseEntity<>(null,HttpStatus.OK);
       }
       return new ResponseEntity<>(employee,HttpStatus.OK);
     }
@@ -68,7 +77,7 @@ public class EmployeeService {
         if(user.getName()!=null){
             return new ResponseEntity<>(user,HttpStatus.OK);
         }
-        return new ResponseEntity<>("No Employees Exists!",HttpStatus.NOT_FOUND);
+        return new ResponseEntity<>("No Employees Exists!",HttpStatus.OK);
     }
 
 
@@ -83,8 +92,9 @@ public class EmployeeService {
               return new ResponseEntity<>(employee, HttpStatus.OK);
            }
        }
-        return new ResponseEntity<>("User Not found!",HttpStatus.NOT_FOUND);
+        return new ResponseEntity<>("User Not found!",HttpStatus.OK);
     }
+    @Transactional
     public ResponseEntity<?> deleteEmployee(int id) {
         Authentication authentication=SecurityContextHolder.getContext().getAuthentication();
         String username =authentication.getName();
@@ -95,12 +105,15 @@ public class EmployeeService {
             Employee employee=result.get();
             if(employee.getUser().getId()==uid){
                 employeeRepo.deleteById(id);
+
                 return new ResponseEntity("Employee Deleted Successfuly!",HttpStatus.OK);
             }
         }
 
-        return new ResponseEntity("No employee found with id:"+id,HttpStatus.NOT_FOUND);
+        return new ResponseEntity("No employee found with id:"+id,HttpStatus.OK);
     }
+
+
     public ResponseEntity<?> updateEmployee(Employee newEmployee,int id) {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String user=authentication.getName();
@@ -120,7 +133,7 @@ public class EmployeeService {
            }
 
        }
-       return new ResponseEntity<>("No employee found with id:"+id,HttpStatus.NOT_FOUND);
+       return new ResponseEntity<>("No employee found with id:"+id,HttpStatus.OK);
 
 
 

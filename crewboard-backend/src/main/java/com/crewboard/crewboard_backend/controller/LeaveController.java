@@ -35,6 +35,12 @@ public class LeaveController {
         leave.setEndDate(Date.valueOf(leave.getEndDate().toLocalDate()));
         return leaveService.addLeave(leave);
     }
+    @GetMapping("/employee/leaves-summary")
+    public ResponseEntity<?> getLeavesSummary(){
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String username = authentication.getName();
+        return leaveService.leaveSummary(username);
+    }
 
     @GetMapping("/employee/all-leaves")
     public ResponseEntity<?> getAllEmpLeaves(){

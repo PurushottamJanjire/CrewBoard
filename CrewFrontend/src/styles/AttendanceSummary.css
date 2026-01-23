@@ -1,0 +1,73 @@
+.attendance-summary-container {
+    padding: 5px;
+}
+
+.summary-title {
+    color: white;
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.title-accent {
+    width: 4px;
+    height: 18px;
+    background: #3b82f6;
+    border-radius: 10px;
+}
+
+.summary-stats-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.stat-card-mini {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 18px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.3s ease;
+}
+
+.stat-card-mini:hover {
+    background: rgba(255, 255, 255, 0.06);
+    transform: translateX(5px);
+}
+
+.stat-label {
+    display: block;
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.4);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.stat-value {
+    margin: 0;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: white;
+}
+
+.stat-icon-bg {
+    font-size: 1.2rem;
+    opacity: 0.8;
+}
+
+.stat-card-mini.present { border-left: 3px solid #10b981; }
+.stat-card-mini.absent { border-left: 3px solid #ef4444; }
+.stat-card-mini.leave { border-left: 3px solid #f59e0b; }
+
+.summary-loader {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    color: #3b82f6;
+}

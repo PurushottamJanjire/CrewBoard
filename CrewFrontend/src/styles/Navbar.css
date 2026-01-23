@@ -1,24 +1,87 @@
-.navbar {
-  background: #fff;
-  padding: 0.7rem 2rem;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+.glass-navbar {
+   min-height: 70px;
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    align-items: center;
+    padding: 0 30px;
+    position: sticky;
+    top: 0;
+   
 }
 
-.navbar-brand {
-  font-size: 1.5rem;
-  color: #333 !important;
+.nav-content-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
-.btn-logout {
-  background: #ff4b5c;
-  color: #fff;
-  border-radius: 25px;
-  padding: 5px 15px;
-  font-weight: 500;
-  transition: all 0.3s;
+.role-indicator {
+    background: rgba(59, 130, 246, 0.1);
+    border: 1px solid rgba(59, 130, 246, 0.2);
+    padding: 6px 16px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 
-.btn-logout:hover {
-  background: #ff1c3b;
-  transform: translateY(-2px) scale(1.05);
+.pulse-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #10b981;
+    border-radius: 50%;
+    box-shadow: 0 0 0 rgba(16, 185, 129, 0.4);
+    animation: pulse 2s infinite;
+}
+
+.role-text {
+    color: #3b82f6;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  text-align: center;
+}
+
+.user-name {
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 500;
+    justify-content: center;
+
+}
+
+.user-status {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.75rem;
+}
+
+.logout-glass-btn {
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    padding: 1px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.8rem;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+}
+
+.logout-glass-btn:hover {
+    background: #9f2121e7;
+    color: white;
+    box-shadow: 0 4px 15px rgba(212, 88, 88, 0.486);
+    transform: translateY(-1px);
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
 }

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
+import "../styles/EmpAttendanceCard.css";
 
 function EmpAttendanceCard({ user }) {
   const [attendance, setAttendance] = useState(null);
@@ -32,24 +33,40 @@ function EmpAttendanceCard({ user }) {
     if (user) fetchTodayAttendance();
   }, [user]);
 
+  const getStatusConfig = () => {
+    if (!attendance) return { class: "pending", text: "Updating info..." };
+    if (!attendance.checkInTime) return { class: "warning", text: "Check-in Required" };
+    if (!attendance.checkOutTime) return { class: "working", text: "Shift in Progress" };
+    return { class: "success", text: "Shift Completed" };
+  };
+
+  const status = getStatusConfig();
 
   return (
-    <div className="card p-4 shadow-sm">
-      <h5 className="mb-3 text-primary text-center">Today's Attendance</h5>
-      <p><strong>Date:</strong> {today}</p>
-      <p><strong>Check-in:</strong> {attendance?.checkInTime || "-"}</p>
-      <p><strong>Check-out:</strong> {attendance?.checkOutTime || "-"}</p>
+    <div className="glass-card attendance-card h-100">
+      <div className="card-header-glass d-flex justify-content-between align-items-center">
+        <h5 className="mb-0 fw-bold">Daily Log</h5>
+        <span className={`status-dot-indicator ${status.class}`}></span>
+      </div>
 
-      <div className="mt-3 text-center">
-        {!attendance ? (
-          <p className="text-secondary">Loading...</p>
-        ) : attendance.checkInTime == null ? (
-          <p className="text-warning fw-bold">Please complete check-in!</p>
-        ) : attendance.checkOutTime == null ? (
-          <p className="text-danger fw-bold">Your check-out is remaining</p>
-        ) : (
-          <p className="text-success fw-bold">You have checked out for today!</p>
-        )}
+      <div className="card-body p-4 text-center">
+        <div className="date-badge mb-4">{today}</div>
+
+        <div className="time-display-grid">
+          <div className="time-block">
+            <small className="label">Check In</small>
+            <p className="time-val">{attendance?.checkInTime || "--:--"}</p>
+          </div>
+          <div className="time-divider"></div>
+          <div className="time-block">
+            <small className="label">Check Out</small>
+            <p className="time-val">{attendance?.checkOutTime || "--:--"}</p>
+          </div>
+        </div>
+
+        <div className={`status-message-box mt-4 ${status.class}`}>
+          <p className="mb-0 fw-bold">{status.text}</p>
+        </div>
       </div>
     </div>
   );

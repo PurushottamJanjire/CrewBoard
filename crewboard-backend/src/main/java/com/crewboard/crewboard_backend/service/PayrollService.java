@@ -29,7 +29,7 @@ public class PayrollService {
         if(payroll.isPresent() && payroll.get().getEmployee().getUser().getId()==user.getId()){
             return new ResponseEntity<>(payroll.get(), HttpStatus.OK);
         }
-        return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        return new ResponseEntity<>(HttpStatus.OK);
     }
 
     public  ResponseEntity<?> createPayroll( Payroll payroll,User user){
@@ -39,7 +39,7 @@ if(employee.isPresent() && employee.get().getUser().getId()==user.getId()){
     payroll.setEmployee(employee.get());
     payroll.setPayDate(Date.valueOf(LocalDate.now()));
 }else{
-    return new ResponseEntity<>("Employee not found!",HttpStatus.NOT_FOUND);
+    return new ResponseEntity<>("Employee not found!",HttpStatus.OK);
 }
         payrollRepo.save(payroll);
         return new ResponseEntity<>(" Payroll Added", HttpStatus.OK);
@@ -52,7 +52,7 @@ if(employee.isPresent() && employee.get().getUser().getId()==user.getId()){
             }
         }
         if(result.isEmpty()){
-            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+            return new ResponseEntity<>(HttpStatus.OK);
         }
         return new ResponseEntity<>(result , HttpStatus.OK);
     }

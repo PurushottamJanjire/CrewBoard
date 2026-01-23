@@ -5,6 +5,8 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -25,5 +27,6 @@ public class Attendance {
 
     @ManyToOne
     @JoinColumn(name = "employee_id")
+    @OnDelete(action = OnDeleteAction.CASCADE)
     private Employee employee;
 }

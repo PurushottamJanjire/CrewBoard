@@ -53,6 +53,7 @@ public class SecurityConfig {
                         .requestMatchers("/api/emp/**").hasRole("EMPLOYEE")
                         .requestMatchers("/api/employee/update/**").hasAnyRole("USER","EMPLOYEE")
                         .requestMatchers("/api/employee/**").hasRole("USER")
+
                         .requestMatchers("/api/leave/employee/**").hasRole("EMPLOYEE")
                         .requestMatchers("/api/leave/user/**").hasRole("USER")
 

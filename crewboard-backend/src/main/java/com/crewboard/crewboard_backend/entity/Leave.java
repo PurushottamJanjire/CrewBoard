@@ -5,6 +5,8 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
 
 import java.sql.Date;
 
@@ -30,5 +32,6 @@ public class Leave {
     String status="Unchecked";
    @ManyToOne
     @JoinColumn(name="emp_id")
+   @OnDelete(action = OnDeleteAction.CASCADE)
     Employee employee;
 }

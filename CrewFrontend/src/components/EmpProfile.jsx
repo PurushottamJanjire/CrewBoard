@@ -29,8 +29,16 @@ function EmpProfile({ employee }) {
         <h3 className="text-center mb-4">Edit Profile</h3>
         {msg && <p className="text-center message">{msg}</p>}
         <div className="form-group mb-3">
-          <label>Name</label>
+          <label>User Name</label>
           <input type="text" name="name" className="form-control" value={form.name} onChange={handleChange} required />
+        </div>
+        <div className="form-group mb-3">
+          <label>First Name</label>
+          <input type="text" name="fname" className="form-control" value={form.fname} onChange={handleChange} required />
+        </div>
+        <div className="form-group mb-3">
+          <label>Last Name</label>
+          <input type="text" name="lname" className="form-control" value={form.lname} onChange={handleChange} required />
         </div>
         <div className="form-group mb-3">
           <label>Email</label>

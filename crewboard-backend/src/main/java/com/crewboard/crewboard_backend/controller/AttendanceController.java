@@ -61,4 +61,11 @@ public class AttendanceController {
         return attendanceService.getAttendanceById(emp.getId());
     }
 
+    @GetMapping("/emp/attendance-summary")
+    public ResponseEntity<?> getAttendanceSummary() {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String name = authentication.getName();
+        return attendanceService.getAttendanceSummary(name);
+
+    }
 }

@@ -5,6 +5,8 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
 
 import java.sql.Date;
 
@@ -34,6 +36,7 @@ public class Payroll {
     String remark;
     @ManyToOne
     @JoinColumn(name="id")
+    @OnDelete(action = OnDeleteAction.CASCADE)
     Employee employee;
 
 

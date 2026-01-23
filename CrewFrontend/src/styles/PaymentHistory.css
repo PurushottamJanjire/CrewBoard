@@ -1,19 +1,76 @@
-.payment-history-page {
-  padding: 20px;
+.payment-history-container {
+    padding: 10px;
 }
 
-.table-card {
-  background: rgba(255,255,255,0.15);
-  backdrop-filter: blur(12px);
-  border-radius: 20px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+/* Specific Table Elements */
+.date-badge-glass {
+    display: inline-block;
+    padding: 4px 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    color: #e2e8f0;
 }
 
-.table thead {
-  background: linear-gradient(90deg, #4facfe, #00f2fe);
-  color: white;
+.salary-amount {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    color: #10b981;
+    font-size: 1.1rem;
 }
 
-.table-hover tbody tr:hover {
-  background: rgba(0, 242, 254, 0.08);
+.pay-method-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    background: rgba(59, 130, 246, 0.1);
+    color: #3b82f6;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.remark-text {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.6);
+    font-style: italic;
+}
+
+/* Download Action Button */
+.btn-download-icon {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.7);
+    width: 35px;
+    height: 35px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.btn-download-icon:hover {
+    background: #3b82f6;
+    color: white;
+    transform: scale(1.1);
+}
+
+/* Reusing standard dashboard table styles */
+.custom-glass-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.custom-glass-table th {
+    padding: 18px 20px;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: rgba(255, 255, 255, 0.4);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.custom-glass-table td {
+    padding: 16px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    vertical-align: middle;
 }
